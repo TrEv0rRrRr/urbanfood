@@ -1,0 +1,6 @@
+@urbanfood.API_HostAddress = http://localhost:5003
+
+GET {{urbanfood.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
