@@ -72,9 +72,9 @@ Indica que la información de Customer se debe agregar de forma automática con 
 
 ## Rider
 
-- [ ] No permite que se registre dos riders con el mismo `vehiclePlate`.
+- [x] No permite que se registre dos riders con el mismo `vehiclePlate`.
 - [x] Indica que los valores válidos para `vehiclePlate` son tres caracteres alfabéticos en **mayúsculas**, un guión y cuatro dígitos (por ejemplo, **ABC-1234**).
-- [ ] Especifica que los riders deben registrarse con el campo `isAvailable` como true o false, y solo los disponibles pueden recibir asignaciones.
+- [x] Especifica que los riders deben registrarse con el campo `isAvailable` como true o false, y solo los disponibles pueden recibir asignaciones.
 
 ## Delivery
 
