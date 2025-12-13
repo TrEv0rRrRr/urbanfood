@@ -87,10 +87,6 @@ Indica que la información de Customer se debe agregar de forma automática con 
 - [ ] Especifica que un Rider puede estar referenciado en **uno o muchos** Deliveries, pero un Delivery solo puede referenciar a **un** Rider en particular.
 - [x] Especifica que un Delivery puede referenciar a **un** Customer, y **un** Customer **solo puede tener un** Delivery activo a la vez.
 
-# Domain Events
-
-- El pdf no lo dice, lo agregué para practicar :P
-
 # Endpoints
 
 ## Riders Endpoint `(/api/v1/riders)`
@@ -107,4 +103,3 @@ Indica que la información de Customer se debe agregar de forma automática con 
 - Los valores del `id` son autogenerados
 - Debe retornar un `201`
 - Se debe incluir en la response el `id` autogenerado y los demás atributos, **menos los de auditoría**.
- 
