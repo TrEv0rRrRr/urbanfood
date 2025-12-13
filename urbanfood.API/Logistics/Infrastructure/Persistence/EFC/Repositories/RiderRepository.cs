@@ -26,5 +26,10 @@ namespace urbanfood.API.Logistics.Infrastructure.Persistence.EFC.Repositories
         {
             return await Context.Set<Rider>().AnyAsync(r => r.Plate == VehiclePlate);
         }
+
+        public async Task<bool> IsRiderActiveByIdAsync(int riderId)
+        {
+            return await Context.Set<Rider>().AnyAsync(r => r.Id == riderId && r.IsAvailable == true);
+        }
     }
 }
