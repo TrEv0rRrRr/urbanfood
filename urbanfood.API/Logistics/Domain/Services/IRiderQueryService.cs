@@ -22,5 +22,12 @@ namespace urbanfood.API.Logistics.Domain.Services
         /// <param name="query"><see cref="GetRiderByIdQuery"/></param>
         /// <returns>A rider entity if found, otherwise null</returns>
         Task<Rider?> Handle(GetRiderByIdQuery query);
+
+        /// <summary>
+        /// Handles the is rider active by id query
+        /// </summary>
+        /// <param name="query">The <see cref="IsRiderActiveByIdQuery"/></param>
+        /// <returns>True if the rider is active, otherwise null</returns>
+        Task<bool> Handle(IsRiderActiveByIdQuery query);
     }
 }
