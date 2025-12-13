@@ -11,9 +11,9 @@ namespace urbanfood.API.Operations.Domain.Model.Aggregate
     public partial class Delivery(CreateDeliveryCommand command)
     {
         public int Id { get; }
-        public int CustomerId { get; } = command.CustomerId;
-        public int RiderId { get; } = command.RiderId;
+        public int CustomerId { get; private set; } = command.CustomerId;
+        public int RiderId { get; private set; } = command.RiderId;
         public DateTime ScheduledAt { get; }
-        public DeliveryState State { get; } = command.State;
+        public DeliveryState State { get; private set; } = command.State;
     }
 }
