@@ -16,11 +16,17 @@ namespace urbanfood.API.Logistics.Application.Internal.QueryServices
         {
             return repo.FindRiderByVehiclePlateAsync(query.VehiclePlate);
         }
-        
+
         /// <inheritdoc />
         public Task<Rider?> Handle(GetRiderByIdQuery query)
         {
             return repo.FindByIdAsync(query.Id);
+        }
+
+        /// <inheritdoc />
+        public Task<bool> Handle(IsRiderActiveByIdQuery query)
+        {
+            return repo.IsRiderActiveByIdAsync(query.RiderId);
         }
     }
 }
