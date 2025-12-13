@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using urbanfood.API.Logistics.Domain.Model.Aggregate;
 using urbanfood.API.Operations.Domain.Model.Aggregate;
 using urbanfood.API.Operations.Domain.Model.Entities;
 using urbanfood.API.Operations.Domain.Model.ValueObjects;
@@ -38,7 +39,7 @@ namespace urbanfood.API.Operations.Infrastructure.Persistence.EFC.Configuration.
                 entity.Property(d => d.RiderId).IsRequired();
 
                 // TODO: Agregar lógica de relación con el aggregate Rider
-
+                entity.HasOne<Rider>().WithMany().HasForeignKey(d => d.RiderId).IsRequired();
             });
         }
     }
