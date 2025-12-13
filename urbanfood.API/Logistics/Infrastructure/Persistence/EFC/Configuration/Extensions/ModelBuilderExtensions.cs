@@ -11,6 +11,7 @@ namespace urbanfood.API.Logistics.Infrastructure.Persistence.EFC.Configuration.E
             {
                 entity.HasKey(r => r.Id);
                 entity.Property(r => r.Id).IsRequired().ValueGeneratedOnAdd();
+                entity.Property(r => r.Plate).IsRequired().HasMaxLength(8);
                 entity.Property(r => r.IsAvailable).IsRequired();
                 entity.Property(r => r.DeliveryZone).IsRequired().HasConversion<string>();
             });
