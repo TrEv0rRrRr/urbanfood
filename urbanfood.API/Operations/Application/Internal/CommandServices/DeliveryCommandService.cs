@@ -1,6 +1,8 @@
 using Cortex.Mediator;
 using urbanfood.API.Operations.Domain.Model.Aggregate;
 using urbanfood.API.Operations.Domain.Model.Commands;
+using urbanfood.API.Operations.Domain.Model.Events;
+using urbanfood.API.Operations.Domain.Model.ValueObjects;
 using urbanfood.API.Operations.Domain.Repositories;
 using urbanfood.API.Operations.Domain.Services;
 using urbanfood.API.Shared.Domain.Model.Exceptions;
@@ -12,8 +14,7 @@ namespace urbanfood.API.Operations.Application.Internal.CommandServices
     /// Represents the delivery command service
     /// </summary>
     /// <remarks>Author: Valentino Solis</remarks>
-    // , IMediator domainEventPublisher
-    public class DeliveryCommandService(IDeliveryRepository repo, IUnitOfWork unitOfWork) : IDeliveryCommandService
+    public class DeliveryCommandService(IDeliveryRepository repo, IUnitOfWork unitOfWork, IMediator domainEventPublisher) : IDeliveryCommandService
     {
         /// <inheritdoc />
         public async Task<Delivery?> Handle(CreateDeliveryCommand command)
@@ -24,6 +25,11 @@ namespace urbanfood.API.Operations.Application.Internal.CommandServices
             }
 
             var delivery = new Delivery(command);
+
+            if (delivery.State == DeliveryState.SCHEDULED)
+            {
+                await domainEventPublisher.PublishAsync(new DeliveryScheduledEvent(delivery.Id, delivery.CustomerId, delivery.RiderId));
+            }
             await repo.AddAsync(delivery);
             await unitOfWork.CompleteAsync();
             return delivery;
