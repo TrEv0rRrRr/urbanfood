@@ -12,6 +12,11 @@ using urbanfood.API.Operations.Application.Internal.QueryServices;
 using Cortex.Mediator.DependencyInjection;
 using urbanfood.API.Shared.Domain.Repositories;
 using urbanfood.API.Shared.Infrastructure.Persistence.EFC.Repositories;
+using urbanfood.API.Logistics.Domain.Repositories;
+using urbanfood.API.Logistics.Domain.Services;
+using urbanfood.API.Logistics.Application.Internal.CommandServices;
+using urbanfood.API.Logistics.Infrastructure.Persistence.EFC.Repositories;
+using urbanfood.API.Logistics.Application.Internal.QueryServices;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
@@ -59,6 +64,11 @@ builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<IDeliveryRepository, DeliveryRepository>();
 builder.Services.AddScoped<IDeliveryCommandService, DeliveryCommandService>();
 builder.Services.AddScoped<IDeliveryQueryService, DeliveryQueryService>();
+
+// Logistics BC
+builder.Services.AddScoped<IRiderRepository, RiderRepository>();
+builder.Services.AddScoped<IRiderCommandService, RiderCommandService>();
+builder.Services.AddScoped<IRiderQueryService, RiderQueryService>();
 
 // Add Mediator Injection Configuration
 builder.Services.AddScoped(typeof(ICommandPipelineBehavior<>), typeof(LoggingCommandBehavior<>));
