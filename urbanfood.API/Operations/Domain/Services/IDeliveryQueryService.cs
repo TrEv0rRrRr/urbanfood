@@ -12,8 +12,8 @@ namespace urbanfood.API.Operations.Domain.Services
         /// <summary>
         /// Handles the get delivery by customer id and delivery state query
         /// </summary>
-        /// <param name="query">The <see cref="GetDeliveryByCustomerIdAndDeliveryState"/> query</param>
+        /// <param name="query">The <see cref="GetActiveDeliveryByCustomerIdQuery"/> query</param>
         /// <returns>A <see cref="Delivery"/> entity</returns>
-        Task<Delivery?> Handle(GetDeliveryByCustomerIdAndDeliveryState query);
+        Task<IEnumerable<Delivery?>> Handle(GetActiveDeliveryByCustomerIdQuery query);
     }
 }
