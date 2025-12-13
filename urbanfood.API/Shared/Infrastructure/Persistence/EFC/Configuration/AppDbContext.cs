@@ -1,5 +1,6 @@
 using EntityFrameworkCore.CreatedUpdatedDate.Extensions;
 using Microsoft.EntityFrameworkCore;
+using urbanfood.API.Logistics.Infrastructure.Persistence.EFC.Configuration.Extensions;
 using urbanfood.API.Operations.Infrastructure.Persistence.EFC.Configuration.Extensions;
 using urbanfood.API.Shared.Infrastructure.Persistence.EFC.Configuration.Extensions;
 
@@ -45,11 +46,8 @@ namespace urbanfood.API.Shared.Infrastructure.Persistence.EFC.Configuration
             // Operations Context
             builder.ApplyOperationConfiguration();
 
-            // Profiles Context
-            // builder.ApplyProfilesConfiguration();
-
-            // IAM Context
-            // builder.ApplyIamConfiguration();
+            // Logistics Context
+            builder.ApplyLogisticsConfiguration();
 
             // General Naming Convention for the database objects
             builder.UseSnakeCaseNamingConvention();
