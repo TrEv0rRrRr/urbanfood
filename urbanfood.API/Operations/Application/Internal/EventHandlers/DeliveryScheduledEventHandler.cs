@@ -13,7 +13,7 @@ namespace urbanfood.API.Operations.Application.Internal.EventHandlers
 
         private static Task On(DeliveryScheduledEvent domainEvent)
         {
-            Console.WriteLine($"Delivery creado!: DeliveryId={domainEvent.DeliveryId}, CustomerId={domainEvent.CustomerId}, RiderId={domainEvent.RiderId}, ScheduledAt={domainEvent.ScheduledAt}, DeliveryZone={domainEvent.DeliveryZone}, OccurredOn={domainEvent.OccurredOn}");
+            Console.WriteLine($"Delivery creado!: DeliveryId={domainEvent.DeliveryId}, CustomerId={domainEvent.CustomerId}, RiderId={domainEvent.RiderId}");
             return Task.CompletedTask;
         }
     }
