@@ -9,7 +9,7 @@ namespace urbanfood.API.Operations.Interfaces.REST.Resources
     /// <param name="RiderId">The rider id</param>
     /// <param name="State">The delivery state</param>
     /// <remarks>Author: Valentino Solis</remarks>
-    public record CreateDeliveryResource(int CustomerId, int RiderId, DeliveryState State)
+    public record CreateDeliveryResource(int CustomerId, DeliveryState State)
     {
     }
 }
