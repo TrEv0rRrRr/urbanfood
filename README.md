@@ -91,28 +91,6 @@ Indica que la información de Customer se debe agregar de forma automática con 
 
 - El pdf no lo dice, lo agregué para practicar :P
 
-## DeliveryScheduledEvent
-
-- Bounded Context: **operations**
-- Se dispara cuando un Delivery es creado con estado **SCHEDULED** o cuando cambia de **PENDING** a **SCHEDULED**
-
-### Atributos del Evento
-
-- `deliveryId` (int, Obligatorio) - ID del delivery programado
-- `customerId` (int, Obligatorio) - ID del customer asociado
-- `riderId` (int, Obligatorio) - ID del rider asignado
-- `scheduledAt` (datetime, Obligatorio) - Fecha y hora de programación
-- `deliveryZone` (enum, Obligatorio) - Zona de entrega
-- `occurredOn` (datetime, Obligatorio) - Fecha y hora en que ocurrió el evento
-
-### Propósito
-
-Este evento permite notificar a otros bounded contexts o servicios cuando un delivery ha sido programado, facilitando:
-
-- Notificaciones al customer sobre su delivery programado
-- Actualización del estado de disponibilidad del rider
-- Registro en sistemas de auditoría o analytics
-
 # Endpoints
 
 ## Riders Endpoint `(/api/v1/riders)`
