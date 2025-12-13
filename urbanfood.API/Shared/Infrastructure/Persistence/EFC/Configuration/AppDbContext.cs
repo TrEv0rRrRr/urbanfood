@@ -1,8 +1,6 @@
 using EntityFrameworkCore.CreatedUpdatedDate.Extensions;
 using Microsoft.EntityFrameworkCore;
-using urbanfood.API.Operations.Domain.Model.Aggregate;
-using urbanfood.API.Operations.Domain.Model.Entities;
-using urbanfood.API.Operations.Domain.Model.ValueObjects;
+using urbanfood.API.Operations.Infrastructure.Persistence.EFC.Configuration.Extensions;
 using urbanfood.API.Shared.Infrastructure.Persistence.EFC.Configuration.Extensions;
 
 namespace urbanfood.API.Shared.Infrastructure.Persistence.EFC.Configuration
@@ -44,27 +42,8 @@ namespace urbanfood.API.Shared.Infrastructure.Persistence.EFC.Configuration
         {
             base.OnModelCreating(builder);
 
-            var customers = new[]
-            {
-                new Customer(1, "Carla", "Rojas", DeliveryZone.LIMA_NORTE),
-                new Customer(2, "Luis", "Gutiérrez", DeliveryZone.LIMA_OESTE),
-                new Customer(3, "Ana", "Torres", DeliveryZone.CALLAO)
-            };
-
-            builder.Entity<Customer>().HasData(customers);
-
-            builder.Entity<Customer>(entity =>
-            {
-                entity.Property(c => c.DeliveryZone).HasConversion<string>();
-            });
-
-            builder.Entity<Delivery>(entity =>
-            {
-                entity.HasOne<Customer>().WithMany().HasForeignKey(d => d.CustomerId).IsRequired();
-            });
-            
-            // Publishing Context
-            // builder.ApplyPublishingConfiguration();
+            // Operations Context
+            builder.ApplyOperationConfiguration();
 
             // Profiles Context
             // builder.ApplyProfilesConfiguration();
