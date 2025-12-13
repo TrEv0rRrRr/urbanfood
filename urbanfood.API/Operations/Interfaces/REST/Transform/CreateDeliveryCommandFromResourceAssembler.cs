@@ -14,9 +14,9 @@ namespace urbanfood.API.Operations.Interfaces.REST.Transform
         /// </summary>
         /// <param name="resource">The <see cref="CreateDeliveryResource"/> resource to create the command from</param>
         /// <returns>The <see cref="CreateDeliveryCommand"/> command created from the resource</returns>
-        public static CreateDeliveryCommand ToCommandFromResource(CreateDeliveryResource resource)
+        public static CreateDeliveryCommand ToCommandFromResource(CreateDeliveryResource resource, int riderId)
         {
-            return new CreateDeliveryCommand(resource.CustomerId, resource.RiderId, resource.State);
+            return new CreateDeliveryCommand(resource.CustomerId, riderId, resource.State);
         }
     }
 }
