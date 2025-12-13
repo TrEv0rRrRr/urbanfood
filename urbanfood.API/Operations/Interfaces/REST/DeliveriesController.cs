@@ -17,9 +17,9 @@ namespace urbanfood.API.Operations.Interfaces.REST
         [SwaggerOperation("Create a Delivery", "Create a new delivery", OperationId = "CreateDelivery")]
         [SwaggerResponse(201, "The delivery was created", typeof(DeliveryResource))]
         [SwaggerResponse(400, "Bad request")]
-        public async Task<IActionResult> CreateDelivery([FromBody] CreateDeliveryResource resource)
+        public async Task<IActionResult> CreateDelivery([FromRoute] int riderId, [FromBody] CreateDeliveryResource resource)
         {
-            var createDeliveryCommand = CreateDeliveryCommandFromResourceAssembler.ToCommandFromResource(resource);
+            var createDeliveryCommand = CreateDeliveryCommandFromResourceAssembler.ToCommandFromResource(resource, riderId);
             var delivery = await service.Handle(createDeliveryCommand);
             if (delivery is null) return BadRequest();
             var deliveryResource = DeliveryResourceFromEntityAssembler.ToResourceFromEntity(delivery);
