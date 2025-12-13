@@ -73,7 +73,7 @@ Indica que la información de Customer se debe agregar de forma automática con 
 ## Rider
 
 - [ ] No permite que se registre dos riders con el mismo `vehiclePlate`.
-- [ ] Indica que los valores válidos para `vehiclePlate` son tres caracteres alfabéticos en **mayúsculas**, un guión y cuatro dígitos (por ejemplo, **ABC-1234**).
+- [x] Indica que los valores válidos para `vehiclePlate` son tres caracteres alfabéticos en **mayúsculas**, un guión y cuatro dígitos (por ejemplo, **ABC-1234**).
 - [ ] Especifica que los riders deben registrarse con el campo `isAvailable` como true o false, y solo los disponibles pueden recibir asignaciones.
 
 ## Delivery
@@ -84,7 +84,7 @@ Indica que la información de Customer se debe agregar de forma automática con 
 
 ## Relaciones de entidad
 
-- [ ] Especifica que un Rider puede estar referenciado en **uno o muchos** Deliveries, pero un Delivery solo puede referenciar a **un** Rider en particular.
+- [x] Especifica que un Rider puede estar referenciado en **uno o muchos** Deliveries, pero un Delivery solo puede referenciar a **un** Rider en particular.
 - [x] Especifica que un Delivery puede referenciar a **un** Customer, y **un** Customer **solo puede tener un** Delivery activo a la vez.
 
 # Endpoints
