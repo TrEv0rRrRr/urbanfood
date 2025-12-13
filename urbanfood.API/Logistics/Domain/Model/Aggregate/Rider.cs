@@ -8,14 +8,23 @@ namespace urbanfood.API.Logistics.Domain.Model.Aggregate
     /// Rider aggregate root entity
     /// </summary>
     /// <remarks>Author: Valentino Solis</remarks>
-    public partial class Rider(CreateRiderCommand command)
+    public partial class Rider
     {
         public int Id { get; }
         [Column("VehiclePlate")]
-        public string Plate { get; private set; } = VehiclePlate.Create(command.VehiclePlate).Plate;
+        public string Plate { get; private set; }
 
-        public bool IsAvailable { get; private set; } = command.IsAvailable;
+        public bool IsAvailable { get; private set; }
 
-        public DeliveryZone DeliveryZone { get; private set; } = command.DeliveryZone;
+        public DeliveryZone DeliveryZone { get; private set; }
+
+        protected Rider() { } // Empty for EF Core
+
+        public Rider(CreateRiderCommand command)
+        {
+            Plate = VehiclePlate.Create(command.VehiclePlate).Plate;
+            IsAvailable = command.IsAvailable;
+            DeliveryZone = command.DeliveryZone;
+        }
     }
 }
