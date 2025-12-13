@@ -1,4 +1,3 @@
-using Cortex.Mediator.DependencyInjection;
 using urbanfood.API.Shared.Infrastructure.Mediator.Cortex.Configuration;
 using urbanfood.API.Shared.Infrastructure.Persistence.EFC.Configuration;
 using Cortex.Mediator.Commands;
@@ -10,6 +9,9 @@ using urbanfood.API.Operations.Infrastructure.Persistence.EFC.Repositories;
 using urbanfood.API.Operations.Domain.Services;
 using urbanfood.API.Operations.Application.Internal.CommandServices;
 using urbanfood.API.Operations.Application.Internal.QueryServices;
+using Cortex.Mediator.DependencyInjection;
+using urbanfood.API.Shared.Domain.Repositories;
+using urbanfood.API.Shared.Infrastructure.Persistence.EFC.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
@@ -49,7 +51,10 @@ builder.Services.AddSwaggerGen(options =>
 
 // Dependency Injection
 
-// builder.Services.AddScoped<>();
+// Shared BC
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+// Operations BC
 builder.Services.AddScoped<IDeliveryRepository, DeliveryRepository>();
 builder.Services.AddScoped<IDeliveryCommandService, DeliveryCommandService>();
 builder.Services.AddScoped<IDeliveryQueryService, DeliveryQueryService>();
