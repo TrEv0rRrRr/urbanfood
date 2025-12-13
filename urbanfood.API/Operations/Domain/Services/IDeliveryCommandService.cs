@@ -14,7 +14,6 @@ namespace urbanfood.API.Operations.Domain.Services
         /// </summary>
         /// <param name="command">The <see cref="CreateDeliveryCommand"/> command to handle.</param>
         /// <returns>The created <see cref="Delivery"/> entity</returns>
-        /// <remarks>Author: Valentino Solis</remarks>
         Task<Delivery?> Handle(CreateDeliveryCommand command);
     }
 }
