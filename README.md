@@ -78,14 +78,14 @@ Indica que la información de Customer se debe agregar de forma automática con 
 
 ## Delivery
 
-- [ ] No permite que se registre más de una `delivery` activa para el mismo `customerId`.
+- [x] No permite que se registre más de una `delivery` activa para el mismo `customerId`.
 - [ ] Indica que la asignación a un rider debe considerar que el rider esté **disponible** (`isAvailable = true`).
 - [x] Si el state de un Delivery es **PENDING** deberá indicar en `scheduledAt = null`, en caso sea **SCHEDULED** el valor de `scheduledAt` debe ser poblado de **forma automática** al momento del registro con la fecha y hora actual.
 
 ## Relaciones de entidad
 
 - [ ] Especifica que un Rider puede estar referenciado en **uno o muchos** Deliveries, pero un Delivery solo puede referenciar a **un** Rider en particular.
-- [ ] Especifica que un Delivery puede referenciar a **un** Customer, y **un** Customer **solo puede tener un** Delivery activo a la vez.
+- [x] Especifica que un Delivery puede referenciar a **un** Customer, y **un** Customer **solo puede tener un** Delivery activo a la vez.
 
 # Domain Events
 
