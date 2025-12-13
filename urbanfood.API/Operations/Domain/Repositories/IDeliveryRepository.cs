@@ -1,5 +1,4 @@
 using urbanfood.API.Operations.Domain.Model.Aggregate;
-using urbanfood.API.Operations.Domain.Model.ValueObjects;
 using urbanfood.API.Shared.Domain.Repositories;
 
 namespace urbanfood.API.Operations.Domain.Repositories
@@ -11,13 +10,12 @@ namespace urbanfood.API.Operations.Domain.Repositories
     public interface IDeliveryRepository : IBaseRepository<Delivery>
     {
         /// <summary>
-        /// Finds a delivery by its customer id and delivery state asynchronously
+        /// Finds an active delivery by the customer's id
         /// </summary>
         /// <param name="CustomerId">The customer id</param>
-        /// <param name="DeliveryState">The delivery state</param>
         /// <returns>A collection of deliveries if the given properties are correct</returns>
-        Task<IEnumerable<Delivery>> FindByCustomerIdAndDeliveryStateAsync(int CustomerId, DeliveryState DeliveryState);
+        Task<IEnumerable<Delivery>> FindActiveDeliveryByCustomerIdAsync(int CustomerId);
 
-        Task<bool> ExistsByCustomerIdAndDeliveryStateAsync(int CustomerId, DeliveryState DeliveryState);
+        Task<bool> ExistsAnActiveDeliveryByCustomerIdAsync(int CustomerId);
     }
 }
