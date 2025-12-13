@@ -5,6 +5,11 @@ using Cortex.Mediator.Commands;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 using urbanfood.API.Shared.Infrastructure.Interfaces.ASP.Configuration;
+using urbanfood.API.Operations.Domain.Repositories;
+using urbanfood.API.Operations.Infrastructure.Persistence.EFC.Repositories;
+using urbanfood.API.Operations.Domain.Services;
+using urbanfood.API.Operations.Application.Internal.CommandServices;
+using urbanfood.API.Operations.Application.Internal.QueryServices;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddEndpointsApiExplorer();
@@ -45,6 +50,9 @@ builder.Services.AddSwaggerGen(options =>
 // Dependency Injection
 
 // builder.Services.AddScoped<>();
+builder.Services.AddScoped<IDeliveryRepository, DeliveryRepository>();
+builder.Services.AddScoped<IDeliveryCommandService, DeliveryCommandService>();
+builder.Services.AddScoped<IDeliveryQueryService, DeliveryQueryService>();
 
 // Add Mediator Injection Configuration
 builder.Services.AddScoped(typeof(ICommandPipelineBehavior<>), typeof(LoggingCommandBehavior<>));
