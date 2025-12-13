@@ -7,9 +7,9 @@ namespace urbanfood.API.Operations.Domain.Model.Queries
     /// Represents a query to get a delivery by customerId and its delivery state
     /// </summary>
     /// <param name="CustomerId">The customer</param>
-    /// <param name="DeliveryStates">The delivery state</param>
+    /// <param name="DeliveryState">The delivery state</param>
     /// <remarks>Author: Valentino Solis</remarks>
-    public record GetDeliveryByCustomerIdAndDeliveryState(int CustomerId, DeliveryState DeliveryStates)
+    public record GetDeliveryByCustomerIdAndDeliveryState(int CustomerId, DeliveryState DeliveryState)
     {
     }
 }
