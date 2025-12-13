@@ -12,17 +12,17 @@ namespace urbanfood.API.Operations.Infrastructure.Persistence.EFC.Configuration.
             // Operations Context
             var customers = new[]
 {
-                new Customer("Carla", "Rojas", DeliveryZone.LIMA_NORTE),
-                new Customer("Luis", "Gutiérrez", DeliveryZone.LIMA_OESTE),
-                new Customer("Ana", "Torres", DeliveryZone.CALLAO)
+                new Customer(1, "Carla", "Rojas", DeliveryZone.LIMA_NORTE),
+                new Customer(2, "Luis", "Gutiérrez", DeliveryZone.LIMA_OESTE),
+                new Customer(3, "Ana", "Torres", DeliveryZone.CALLAO)
             };
 
             builder.Entity<Customer>().HasData(customers);
 
             builder.Entity<Customer>(entity =>
             {
-                entity.Property(c => c.Id);
-                entity.Property(c => c.Id).IsRequired().ValueGeneratedOnAdd();
+                entity.HasKey(c => c.Id);
+                entity.Property(c => c.Id).IsRequired();
                 entity.Property(c => c.FirstName).IsRequired();
                 entity.Property(c => c.LastName).IsRequired();
                 entity.Property(c => c.DeliveryZone).IsRequired().HasConversion<string>();
