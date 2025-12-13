@@ -107,3 +107,4 @@ Indica que la información de Customer se debe agregar de forma automática con 
 - Los valores del `id` son autogenerados
 - Debe retornar un `201`
 - Se debe incluir en la response el `id` autogenerado y los demás atributos, **menos los de auditoría**.
+ 
