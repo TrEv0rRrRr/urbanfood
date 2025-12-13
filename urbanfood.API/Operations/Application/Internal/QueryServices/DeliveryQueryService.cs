@@ -12,7 +12,7 @@ namespace urbanfood.API.Operations.Application.Internal.QueryServices
     public class DeliveryQueryService(IDeliveryRepository repo) : IDeliveryQueryService
     {
         /// <inheritdoc />
-        public async Task<IEnumerable<Delivery?>> Handle(GetActiveDeliveryByCustomerIdQuery query)
+        public async Task<Delivery?> Handle(GetActiveDeliveryByCustomerIdQuery query)
         {
             return await repo.FindActiveDeliveryByCustomerIdAsync(query.CustomerId);
         }
